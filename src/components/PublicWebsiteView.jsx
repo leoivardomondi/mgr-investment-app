@@ -1,4 +1,4 @@
-import React, { useState, useRef, useMemo } from 'react';
+import React, { useState, useRef, useMemo, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { INITIAL_POLICIES } from '../data/initialData';
 import {
@@ -30,8 +30,29 @@ import {
   Sparkles,
   AlertCircle,
   Clock,
-  Wallet
+  Wallet,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
+
+const HERO_SLIDES = [
+  {
+    src: './images/nairobi_cbd_skyline_real.jpg',
+    label: 'Nairobi CBD & KICC Skyline'
+  },
+  {
+    src: './images/nairobi_cbd_panorama_real.jpg',
+    label: 'Nairobi Financial Core & Expressway'
+  },
+  {
+    src: './images/nairobi_upper_hill_real.jpg',
+    label: 'Upper Hill Financial District, Nairobi'
+  },
+  {
+    src: './images/nairobi_uhuru_park_real.jpg',
+    label: 'Uhuru Park & Central Nairobi'
+  }
+];
 
 const formatKES = (amount) =>
   `KES ${Math.round(Number(amount) || 0).toLocaleString('en-KE')}`;
@@ -50,6 +71,19 @@ const sanitizePublicInstruments = (str = '') =>
 export default function PublicWebsiteView({ onOpenPortalLogin, onOpenPortalSignup }) {
   const { policies, addProspect } = useApp();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [heroSlideIdx, setHeroSlideIdx] = useState(0);
+  const [heroPaused, setHeroPaused] = useState(false);
+
+  useEffect(() => {
+    if (heroPaused) return;
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setHeroSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 6000);
+    return () => window.clearInterval(timer);
+  }, [heroPaused]);
 
   // Derive real MGR rates directly from internal benchmarkFinancialData.js
   const eticaBenchmark = useMemo(
@@ -418,19 +452,31 @@ export default function PublicWebsiteView({ onOpenPortalLogin, onOpenPortalSignu
 
       <main id="main-content" className="flex-1">
         {/* =================================================================
-            1. HERO SECTION — GROUNDED IN MGR INTERNAL DATA + NAIROBI SKYLINE
+            1. HERO SECTION — CLEAR NAIROBI PHOTO CAROUSEL BACKDROP
             ================================================================= */}
-        <section className="relative bg-[#1D3B2A] text-white border-b-4 border-[#9A5B25] overflow-hidden">
-          <img
-            src="./images/nairobi_cbd_skyline_real.jpg"
-            alt=""
-            aria-hidden="true"
-            fetchPriority="high"
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-25 pointer-events-none select-none"
-          />
+        <section
+          className="relative bg-[#142A1E] text-white border-b-4 border-[#9A5B25] overflow-hidden"
+          onMouseEnter={() => setHeroPaused(true)}
+          onMouseLeave={() => setHeroPaused(false)}
+          aria-label="MGR Investment Club overview"
+        >
+          {/* Cross-fading Real Nairobi Photography Carousel */}
+          {HERO_SLIDES.map((slide, index) => (
+            <img
+              key={slide.src}
+              src={slide.src}
+              alt=""
+              aria-hidden="true"
+              fetchPriority={index === 0 ? 'high' : 'auto'}
+              className={`absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none transition-opacity duration-1000 ${
+                index === heroSlideIdx ? 'opacity-100' : 'opacity-0'
+              }`}
+            />
+          ))}
+          {/* Balanced Directional Scrim: keeps text crisp while showing clear Nairobi photography */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[#1D3B2A]/75 pointer-events-none"
+            className="absolute inset-0 bg-gradient-to-r from-[#12261B]/80 via-[#1D3B2A]/50 to-[#12261B]/30 pointer-events-none"
           />
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -555,6 +601,51 @@ export default function PublicWebsiteView({ onOpenPortalLogin, onOpenPortalSignu
                     *Based on MGR&apos;s internal benchmark data ({CBK_MACRO_INDICATORS.publishedDate}). Underlying fund yields fluctuate with market conditions and are not guaranteed.
                   </p>
                 </div>
+              </div>
+            </div>
+
+            {/* Hero Carousel Controls & Location Caption */}
+            <div className="mt-8 pt-4 border-t border-white/20 flex flex-wrap items-center justify-between gap-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/40 backdrop-blur-xs border border-white/20 text-xs text-white/95">
+                <span className="w-2 h-2 rounded-full bg-[#C5A059]" aria-hidden="true" />
+                <span className="font-semibold">{HERO_SLIDES[heroSlideIdx].label}</span>
+                <span className="font-mono-num text-white/70">
+                  {heroSlideIdx + 1}/{HERO_SLIDES.length}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setHeroSlideIdx((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length)}
+                  aria-label="Previous Nairobi photo"
+                  className="w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 border border-white/25 text-white flex items-center justify-center cursor-pointer transition"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <div className="flex items-center gap-1.5 px-1" role="tablist" aria-label="Hero background slides">
+                  {HERO_SLIDES.map((slide, idx) => (
+                    <button
+                      key={slide.src}
+                      type="button"
+                      role="tab"
+                      aria-selected={idx === heroSlideIdx}
+                      aria-label={`Show ${slide.label}`}
+                      onClick={() => setHeroSlideIdx(idx)}
+                      className={`h-2 rounded-full transition-all cursor-pointer ${
+                        idx === heroSlideIdx ? 'w-6 bg-[#C5A059]' : 'w-2 bg-white/50 hover:bg-white/80'
+                      }`}
+                    />
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setHeroSlideIdx((prev) => (prev + 1) % HERO_SLIDES.length)}
+                  aria-label="Next Nairobi photo"
+                  className="w-9 h-9 rounded-full bg-black/40 hover:bg-black/60 border border-white/25 text-white flex items-center justify-center cursor-pointer transition"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
               </div>
             </div>
           </div>
