@@ -340,3 +340,50 @@ html[data-design="terminal"] ::-webkit-scrollbar-thumb {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Native <details> FAQ Accordion (Progressive Enhancement) */
+.mgr-faq-accordion details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.mgr-faq-accordion details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.mgr-faq-accordion details > summary::before {
+  content: "";
+  inline-size: 0.65rem;
+  block-size: 0.65rem;
+  flex-shrink: 0;
+  border-inline-end: 2px solid #9A5B25;
+  border-block-end: 2px solid #9A5B25;
+  transform: rotate(-45deg);
+}
+
+.mgr-faq-accordion details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.mgr-faq-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.mgr-faq-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mgr-faq-accordion details > summary::before {
+    transition: transform 0.2s ease;
+  }
+
+  .mgr-faq-accordion details::details-content {
+    transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out, display 0.28s ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}

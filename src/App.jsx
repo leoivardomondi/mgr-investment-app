@@ -12,6 +12,7 @@ import LedgerView from './components/LedgerView';
 import OfficialDocumentsView from './components/OfficialDocumentsView';
 import AdminAccessMailView from './components/AdminAccessMailView';
 import AuthGateModal from './components/AuthGateModal';
+import PublicWebsiteView from './components/PublicWebsiteView';
 import DepositModal from './components/DepositModal';
 import DataEditorModal from './components/DataEditorModal';
 import ExecutivePrivilegeModal from './components/ExecutivePrivilegeModal';
@@ -34,6 +35,16 @@ function AppContent() {
   const [isDepositModalOpen, setIsDepositModalOpen] = useState(false);
   const [isDataEditorOpen, setIsDataEditorOpen] = useState(false);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
+  const [publicPortalState, setPublicPortalState] = useState(() => {
+    if (typeof window === 'undefined') return { open: false, mode: 'password' };
+    const params = new URLSearchParams(window.location.search);
+    const hasReferral = Boolean(params.get('ref') || params.get('invite') || params.get('code'));
+    const directPortal = params.get('portal') === '1' || window.location.hash === '#portal';
+    return {
+      open: hasReferral || directPortal,
+      mode: hasReferral ? 'signup' : 'password'
+    };
+  });
 
   const canAccessAdmin = Boolean(isRealSuperAdmin || isSuperAdmin || impersonatedAdmin);
 
@@ -75,7 +86,17 @@ function AppContent() {
             </div>
           </div>
         )}
-        <AuthGateModal />
+        {publicPortalState.open ? (
+          <AuthGateModal
+            initialMode={publicPortalState.mode}
+            onBackToWebsite={() => setPublicPortalState({ open: false, mode: 'password' })}
+          />
+        ) : (
+          <PublicWebsiteView
+            onOpenPortalLogin={() => setPublicPortalState({ open: true, mode: 'password' })}
+            onOpenPortalSignup={() => setPublicPortalState({ open: true, mode: 'signup' })}
+          />
+        )}
       </>
     );
   }

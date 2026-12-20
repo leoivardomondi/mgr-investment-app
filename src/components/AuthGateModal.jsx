@@ -17,7 +17,7 @@ import {
   Scale
 } from 'lucide-react';
 
-export default function AuthGateModal() {
+export default function AuthGateModal({ initialMode = 'password', onBackToWebsite = null }) {
   const {
     members,
     loginWithCredentials,
@@ -26,7 +26,7 @@ export default function AuthGateModal() {
     verifyEmailOtp
   } = useApp();
 
-  const [authMode, setAuthMode] = useState('password'); // 'password' | 'otp_request' | 'otp_verify' | 'signup'
+  const [authMode, setAuthMode] = useState(initialMode); // 'password' | 'otp_request' | 'otp_verify' | 'signup'
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -271,6 +271,15 @@ export default function AuthGateModal() {
           </div>
 
           <div className="pt-6 border-t border-white/15 mt-6 space-y-3">
+            {onBackToWebsite && (
+              <button
+                type="button"
+                onClick={onBackToWebsite}
+                className="w-full py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/15 border border-white/20 text-xs font-bold text-[#F3DEC0] flex items-center justify-center gap-2 transition cursor-pointer min-h-[44px]"
+              >
+                <span>← Back to MGR Public Website</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={handleInstallClick}
