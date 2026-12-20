@@ -418,10 +418,21 @@ export default function PublicWebsiteView({ onOpenPortalLogin, onOpenPortalSignu
 
       <main id="main-content" className="flex-1">
         {/* =================================================================
-            1. HERO SECTION — GROUNDED IN MGR INTERNAL DATA
+            1. HERO SECTION — GROUNDED IN MGR INTERNAL DATA + NAIROBI SKYLINE
             ================================================================= */}
-        <section className="bg-[#1D3B2A] text-white border-b-4 border-[#9A5B25]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <section className="relative bg-[#1D3B2A] text-white border-b-4 border-[#9A5B25] overflow-hidden">
+          <img
+            src="./images/mgr-nairobi-skyline.jpg"
+            alt=""
+            aria-hidden="true"
+            fetchPriority="high"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-20 mix-blend-luminosity pointer-events-none select-none"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[#1D3B2A]/75 pointer-events-none"
+          />
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-7 space-y-6">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold uppercase tracking-wider text-[#F3DEC0]">
@@ -553,16 +564,32 @@ export default function PublicWebsiteView({ onOpenPortalLogin, onOpenPortalSignu
             2. WHY MGR — FOUR CORE SAFEGUARDS FROM INTERNAL POLICIES
             ================================================================= */}
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18">
-          <div className="max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#9A5B25]">
-              Built for Serious Kenyan Investors
-            </p>
-            <h2 className="font-editorial text-2xl sm:text-4xl font-bold text-[#1D3B2A] mt-2">
-              Why members choose MGR over informal chamas
-            </h2>
-            <p className="text-sm sm:text-base text-[#524B42] mt-3 leading-relaxed">
-              MGR replaces informal spreadsheets and unverified WhatsApp records with a double-entry financial operating system, CMA-regulated fund custody, and member-controlled privacy.
-            </p>
+          <div className="grid lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-6 space-y-3">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#9A5B25]">
+                Built for Serious Kenyan Investors
+              </p>
+              <h2 className="font-editorial text-2xl sm:text-4xl font-bold text-[#1D3B2A]">
+                Why members choose MGR over informal chamas
+              </h2>
+              <p className="text-sm sm:text-base text-[#524B42] leading-relaxed">
+                MGR replaces informal spreadsheets and unverified WhatsApp records with a double-entry financial operating system, CMA-regulated fund custody, and member-controlled privacy.
+              </p>
+            </div>
+            <figure className="lg:col-span-6">
+              <div className="rounded-lg overflow-hidden border border-[var(--border-hairline)] shadow-md bg-[#1D3B2A]">
+                <img
+                  src="./images/mgr-kenya-boardroom.jpg"
+                  alt="Kenyan investment club professionals reviewing financial strategy in a Nairobi boardroom"
+                  loading="lazy"
+                  className="w-full h-56 sm:h-68 object-cover object-center"
+                />
+              </div>
+              <figcaption className="text-[11px] text-[#6A6258] mt-2 flex items-center justify-between">
+                <span>Disciplined Kenyan investment leadership &amp; peer due diligence</span>
+                <span className="font-mono-num uppercase text-[#9A5B25]">Nairobi, Kenya</span>
+              </figcaption>
+            </figure>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-8">
@@ -889,16 +916,32 @@ export default function PublicWebsiteView({ onOpenPortalLogin, onOpenPortalSignu
             4. CEO DIVERSIFICATION PILLARS & 6 RESEARCH HORIZONS (INTERNAL DATA)
             ================================================================= */}
         <section id="strategy" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-18 scroll-mt-20">
-          <div className="max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#9A5B25]">
-              Investment Strategy &amp; Diversification Roadmap
-            </p>
-            <h2 className="font-editorial text-2xl sm:text-4xl font-bold text-[#1D3B2A] mt-2">
-              Six-Pillar Institutional Diversification
-            </h2>
-            <p className="text-sm sm:text-base text-[#524B42] mt-3 leading-relaxed">
-              {CEO_DIVERSIFICATION_DIRECTIVE.corePrinciple}
-            </p>
+          <div className="grid lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7">
+              <p className="text-xs font-bold uppercase tracking-widest text-[#9A5B25]">
+                Investment Strategy &amp; Diversification Roadmap
+              </p>
+              <h2 className="font-editorial text-2xl sm:text-4xl font-bold text-[#1D3B2A] mt-2">
+                Six-Pillar Institutional Diversification
+              </h2>
+              <p className="text-sm sm:text-base text-[#524B42] mt-3 leading-relaxed">
+                {CEO_DIVERSIFICATION_DIRECTIVE.corePrinciple}
+              </p>
+            </div>
+            <figure className="lg:col-span-5">
+              <div className="rounded-lg overflow-hidden border border-[var(--border-hairline)] shadow-sm">
+                <img
+                  src="./images/mgr-nairobi-skyline.jpg"
+                  alt="Golden-hour view of Nairobi financial district skyline including KICC and Upper Hill towers"
+                  loading="lazy"
+                  className="w-full h-44 sm:h-52 object-cover object-center"
+                />
+              </div>
+              <figcaption className="text-[11px] text-[#6A6258] mt-1.5 flex items-center justify-between">
+                <span>Kenyan Capital Markets • CMA, CBK &amp; NSE</span>
+                <span className="font-mono-num text-[#9A5B25]">6 Pillars</span>
+              </figcaption>
+            </figure>
           </div>
 
           {/* 6 Pillars from CEO_DIVERSIFICATION_DIRECTIVE */}
@@ -1259,6 +1302,18 @@ export default function PublicWebsiteView({ onOpenPortalLogin, onOpenPortalSignu
               <p className="text-sm sm:text-base text-[#524B42] leading-relaxed">
                 Your application goes directly into MGR&apos;s recruitment pipeline for Executive Committee review. You can also register immediately in the Member Portal if you already have a member referral link.
               </p>
+
+              <figure className="rounded-lg overflow-hidden border border-[var(--border-hairline)] bg-[#FCFBF8] shadow-xs">
+                <img
+                  src="./images/mgr-kenya-mobile-investor.jpg"
+                  alt="Kenyan professional checking her investment portfolio and M-Pesa deposit on a smartphone in Nairobi"
+                  loading="lazy"
+                  className="w-full h-52 sm:h-60 object-cover object-top"
+                />
+                <figcaption className="px-4 py-2.5 text-xs text-[#524B42] bg-[#FCFBF8] border-t border-[#EAE3D2]">
+                  Manage your share statements, log M-Pesa deposits, and vote on resolutions directly from your phone.
+                </figcaption>
+              </figure>
 
               <div className="bank-card p-5 space-y-3 bg-[#FCFBF8]">
                 <h3 className="font-editorial text-base font-bold text-[#1D3B2A] flex items-center gap-2">
