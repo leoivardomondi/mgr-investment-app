@@ -422,11 +422,11 @@ export default function PublicWebsiteView({ onOpenPortalLogin, onOpenPortalSignu
             ================================================================= */}
         <section className="relative bg-[#1D3B2A] text-white border-b-4 border-[#9A5B25] overflow-hidden">
           <img
-            src="./images/mgr-nairobi-skyline.jpg"
+            src="./images/nairobi_cbd_skyline_real.jpg"
             alt=""
             aria-hidden="true"
             fetchPriority="high"
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-20 mix-blend-luminosity pointer-events-none select-none"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-25 pointer-events-none select-none"
           />
           <div
             aria-hidden="true"
@@ -579,14 +579,14 @@ export default function PublicWebsiteView({ onOpenPortalLogin, onOpenPortalSignu
             <figure className="lg:col-span-6">
               <div className="rounded-lg overflow-hidden border border-[var(--border-hairline)] shadow-md bg-[#1D3B2A]">
                 <img
-                  src="./images/mgr-kenya-boardroom.jpg"
-                  alt="Kenyan investment club professionals reviewing financial strategy in a Nairobi boardroom"
+                  src="./images/kenya_chama_self_help_group.jpg"
+                  alt="Kenyan investor consulting with a financial advisor at Standard Investment Bank (SIB) in Nairobi"
                   loading="lazy"
                   className="w-full h-56 sm:h-68 object-cover object-center"
                 />
               </div>
               <figcaption className="text-[11px] text-[#6A6258] mt-2 flex items-center justify-between">
-                <span>Disciplined Kenyan investment leadership &amp; peer due diligence</span>
+                <span>Direct institutional access through CMA-regulated Kenyan fund managers (SIB)</span>
                 <span className="font-mono-num uppercase text-[#9A5B25]">Nairobi, Kenya</span>
               </figcaption>
             </figure>
@@ -931,14 +931,14 @@ export default function PublicWebsiteView({ onOpenPortalLogin, onOpenPortalSignu
             <figure className="lg:col-span-5">
               <div className="rounded-lg overflow-hidden border border-[var(--border-hairline)] shadow-sm">
                 <img
-                  src="./images/mgr-nairobi-skyline.jpg"
-                  alt="Golden-hour view of Nairobi financial district skyline including KICC and Upper Hill towers"
+                  src="./images/nairobi_upper_hill_real.jpg"
+                  alt="Upper Hill financial district in Nairobi, Kenya featuring Britam Tower and commercial towers"
                   loading="lazy"
                   className="w-full h-44 sm:h-52 object-cover object-center"
                 />
               </div>
               <figcaption className="text-[11px] text-[#6A6258] mt-1.5 flex items-center justify-between">
-                <span>Kenyan Capital Markets • CMA, CBK &amp; NSE</span>
+                <span>Upper Hill, Nairobi • Kenyan Capital Markets (CMA, CBK &amp; NSE)</span>
                 <span className="font-mono-num text-[#9A5B25]">6 Pillars</span>
               </figcaption>
             </figure>
@@ -1305,13 +1305,13 @@ export default function PublicWebsiteView({ onOpenPortalLogin, onOpenPortalSignu
 
               <figure className="rounded-lg overflow-hidden border border-[var(--border-hairline)] bg-[#FCFBF8] shadow-xs">
                 <img
-                  src="./images/mgr-kenya-mobile-investor.jpg"
-                  alt="Kenyan professional checking her investment portfolio and M-Pesa deposit on a smartphone in Nairobi"
+                  src="./images/african_family_reunion.jpg"
+                  alt="East African family together representing generational wealth and long-term financial security"
                   loading="lazy"
-                  className="w-full h-52 sm:h-60 object-cover object-top"
+                  className="w-full h-56 sm:h-64 object-cover object-top"
                 />
                 <figcaption className="px-4 py-2.5 text-xs text-[#524B42] bg-[#FCFBF8] border-t border-[#EAE3D2]">
-                  Manage your share statements, log M-Pesa deposits, and vote on resolutions directly from your phone.
+                  Building lasting generational wealth with clear succession, exit, and member-credit safeguards.
                 </figcaption>
               </figure>
 
