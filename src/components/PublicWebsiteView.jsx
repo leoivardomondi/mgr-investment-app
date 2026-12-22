@@ -355,11 +355,11 @@ export default function PublicWebsiteView({ onOpenPortalLogin, onOpenPortalSignu
             href="#"
             className="flex items-center gap-3 min-w-0 focus-visible:outline-2 focus-visible:outline-[#1D3B2A] focus-visible:outline-offset-2 rounded-md"
           >
-            <div className="w-10 h-10 rounded-lg bg-[#1D3B2A] border border-[#142A1E] p-1 flex items-center justify-center shrink-0 overflow-hidden">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full shadow-sm ring-2 ring-[#C5A059]/60 flex items-center justify-center shrink-0 overflow-hidden bg-[#1D3B2A]">
               <img
                 src="./mgr-crest.svg"
-                alt="MGR Investment Club Crest"
-                className="w-full h-full object-contain"
+                alt="MGR Investment Club Official Crest"
+                className="w-full h-full object-cover"
               />
             </div>
             <div className="min-w-0">
@@ -481,9 +481,23 @@ export default function PublicWebsiteView({ onOpenPortalLogin, onOpenPortalSignu
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-7 space-y-6">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold uppercase tracking-wider text-[#F3DEC0]">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#F3DEC0]" />
-                  <span>Private Kenyan Investment Club • Audited Double-Entry Ledger</span>
+                <div className="flex items-center gap-3.5">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full shadow-lg ring-2 ring-[#F3DEC0]/75 overflow-hidden bg-[#1D3B2A] shrink-0">
+                    <img
+                      src="./mgr-crest.svg"
+                      alt="MGR Investment Club Official Crest"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/35 backdrop-blur-xs border border-white/20 text-[11px] font-bold uppercase tracking-wider text-[#F3DEC0]">
+                      <ShieldCheck className="w-3.5 h-3.5 text-[#F3DEC0]" />
+                      <span>Private Kenyan Investment Club • Audited Double-Entry Ledger</span>
+                    </div>
+                    <p className="text-xs font-mono-num uppercase tracking-widest text-white/85">
+                      MGR Investment Group • Est. 2026 • Republic of Kenya
+                    </p>
+                  </div>
                 </div>
 
                 <h1 className="font-editorial text-3xl sm:text-5xl lg:text-[3.25rem] font-bold leading-[1.1] tracking-tight text-white">
@@ -1723,8 +1737,10 @@ export default function PublicWebsiteView({ onOpenPortalLogin, onOpenPortalSignu
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="grid md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
             <div className="md:col-span-6 space-y-3">
-              <div className="flex items-center gap-2.5">
-                <img src="./mgr-crest.svg" alt="" className="w-8 h-8 object-contain" />
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-full ring-1 ring-[#C5A059]/60 overflow-hidden bg-[#1D3B2A] shrink-0">
+                  <img src="./mgr-crest.svg" alt="MGR Investment Club Official Crest" className="w-full h-full object-cover" />
+                </div>
                 <span className="font-editorial text-lg font-bold text-white">MGR INVESTMENT CLUB</span>
               </div>
               <p className="text-xs sm:text-sm text-white/70 leading-relaxed max-w-lg">
